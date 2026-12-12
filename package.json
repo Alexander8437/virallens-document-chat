@@ -1,0 +1,13 @@
+{
+  "name": "virallens",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @virallens/api\" \"npm run dev -w @virallens/web\"",
+    "build": "npm run build -w @virallens/api && npm run build -w @virallens/web",
+    "start": "concurrently \"npm run start -w @virallens/api\" \"npm run start -w @virallens/web\"",
+    "typecheck": "npm run typecheck -w @virallens/api && npm run typecheck -w @virallens/web"
+  },
+  "devDependencies": {"concurrently": "^9.1.2", "typescript": "^5.7.3"}
+}
